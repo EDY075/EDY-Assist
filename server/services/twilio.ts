@@ -12,7 +12,6 @@ const inboundSchema = z.object({
   Body: z.string().trim().min(1).max(4096),
 }).passthrough();
 
-export type TwilioInboundMessage = z.infer<typeof inboundSchema>;
 export type TwilioSendResult = { sid: string; status?: string | null; deliveryMode?: 'text' | 'trial-template' };
 export type TwilioTextSender = (to: string, text: string, from?: string) => Promise<TwilioSendResult>;
 

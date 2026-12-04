@@ -3,10 +3,6 @@ import { fromZonedTime, toZonedTime } from 'date-fns-tz';
 
 export const DEFAULT_TIMEZONE = 'America/Sao_Paulo';
 
-export function zonedNow(timezone = DEFAULT_TIMEZONE, now = new Date()) {
-  return toZonedTime(now, timezone);
-}
-
 export function localDateToUtc(
   year: number,
   month: number,
