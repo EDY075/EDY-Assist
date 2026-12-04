@@ -59,18 +59,13 @@ export const api = {
       };
     }>('/dashboard');
     return {
-      remindersToday: raw.todayReminders?.length ?? 0,
       focusMinutesToday: raw.dailyReport?.focusMinutes ?? 0,
-      studyMinutesWeek: raw.weeklyReport?.studyMinutes ?? 0,
-      accuracy: raw.weeklyReport?.accuracyPercent ?? raw.dailyReport?.accuracyPercent ?? 0,
-      reminders: raw.weekReminders ?? raw.todayReminders ?? [],
       todayItems: raw.todayReminders ?? [],
       overdueReminders: raw.overdueReminders ?? [],
       recentStudies: raw.recentStudies?.map((item) => ({ ...item, minutes: item.durationMinutes ?? item.minutes ?? 0 })) ?? [],
       reviews: raw.reviews ?? [],
       focus: raw.currentFocus ?? null,
       weeklyStudy: raw.weeklyReport?.byDay ?? [],
-      tracks: raw.weeklyReport?.byTrack?.map((item) => ({ name: item.track, minutes: item.minutes })) ?? [],
     } satisfies DashboardData;
   },
   reminders: () => request<Reminder[]>('/reminders'),
@@ -136,7 +131,6 @@ function normalizeSettings(raw: Record<string, unknown>): Settings {
     quietHoursStart: String(raw.quietStart ?? '22:00'),
     quietHoursEnd: String(raw.quietEnd ?? '07:00'),
     waterReminderEnabled: raw.waterReminderEnabled !== false,
-    whatsappMode: raw.appMode === 'WHATSAPP',
   };
 }
 
@@ -148,7 +142,6 @@ export type Reminder = {
   category?: string;
   recurrence?: string | null;
   createdAt?: string;
-  completedAt?: string | null;
 };
 
 export type Study = {
@@ -159,7 +152,6 @@ export type Study = {
   minutes: number;
   questions?: number;
   correctAnswers?: number;
-  studiedAt?: string;
   activityType?: 'STUDY' | 'CLASS' | 'REVIEW';
   notes?: string;
   difficulty?: number;
@@ -171,16 +163,13 @@ export type StudyModule = {
   description?: string | null;
   color: string;
   topics: string[];
-  isStarter: boolean;
   goalMinutes: number;
   isArchived: boolean;
-  archivedAt?: string | null;
 };
 
 export type Review = {
   id: string;
   subject: string;
-  track: string;
   intervalDays: number;
   dueAt: string;
   status: string;
@@ -193,7 +182,6 @@ export type FocusSession = {
   endsAt?: string;
   subject?: string;
   track?: string;
-  objective?: string;
   status?: string;
 };
 
@@ -212,22 +200,16 @@ export type Settings = {
   quietHoursStart?: string;
   quietHoursEnd?: string;
   waterReminderEnabled?: boolean;
-  whatsappMode?: boolean;
 };
 
 export type DashboardData = {
-  remindersToday?: number;
   focusMinutesToday?: number;
-  studyMinutesWeek?: number;
-  accuracy?: number;
-  reminders?: Reminder[];
   todayItems?: Reminder[];
   overdueReminders?: Reminder[];
   recentStudies?: Study[];
   reviews?: Review[];
   focus?: FocusSession | null;
   weeklyStudy?: Array<{ day: string; minutes: number }>;
-  tracks?: Array<{ name: string; minutes: number; color?: string }>;
 };
 
 export type ReportData = {
