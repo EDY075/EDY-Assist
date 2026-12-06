@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 
 where node >nul 2>nul
 if errorlevel 1 (
@@ -41,6 +41,6 @@ exit /b %errorlevel%
 
 :failure
 echo.
-echo [ERRO] A inicializacao foi interrompida. Consulte QUICKSTART.md.
+echo [ERRO] A inicializacao foi interrompida. Consulte docs\guides\QUICKSTART.md.
 pause
 exit /b 1

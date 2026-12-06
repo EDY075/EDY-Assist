@@ -1,9 +1,9 @@
 @echo off
 setlocal
 chcp 65001 >nul
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\start-mobile.ps1"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\start-mobile.ps1"
 set "EDY_MOBILE_EXIT=%errorlevel%"
 if not "%EDY_MOBILE_EXIT%"=="0" (
   echo.

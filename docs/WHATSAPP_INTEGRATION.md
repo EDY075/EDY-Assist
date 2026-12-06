@@ -27,4 +27,4 @@ Nunca registre tokens, identificadores de conta, destinatários, payloads reais 
 - ambos: identificador externo único para evitar execução duplicada;
 - falhas de assinatura são rejeitadas antes do processamento.
 
-Consulte `META_SETUP.md` e `TWILIO_SETUP.md` para os passos específicos. Regras, preços e restrições dos provedores podem mudar; confirme sempre na documentação oficial antes de uso real.
+Consulte `docs/guides/META_SETUP.md` e `docs/guides/TWILIO_SETUP.md` para os passos específicos. Regras, preços e restrições dos provedores podem mudar; confirme sempre na documentação oficial antes de uso real.
